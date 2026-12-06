@@ -3,4 +3,5 @@
 - [x] Empty-first, session-only record model, shared store and tests.
 - [x] Warm design system, responsive sign-in/sign-up/reset pages and dashboard shell.
 - [x] Routes and working add/edit/delete/search/filter for every module, plus reports and settings.
+- [x] Replace visible long dashes and simplify auth pages with a worship photo and bottom title.
 - [ ] Backend phase (waits on the user): real accounts, saved records, real church name.

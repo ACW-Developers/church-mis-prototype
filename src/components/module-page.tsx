@@ -52,7 +52,7 @@ function displayValue(
   value: string | undefined,
   currency: string,
 ): ReactNode {
-  if (!value) return <span className="text-muted-foreground">—</span>;
+  if (!value) return <span className="text-muted-foreground">-</span>;
   if (field?.name === "amount") return formatMoney(Number(value), currency);
   if (field?.type === "date") {
     const date = parseISO(value);
@@ -298,7 +298,7 @@ export function ModulePage({
             <config.icon className="size-7" aria-hidden="true" />
           </span>
           <h2 className="mt-5 text-xl font-semibold text-foreground">
-            Nothing here yet — let's begin
+            Nothing here yet - let's begin
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
             Add your first {config.singular} and it will appear here, ready to search, update and

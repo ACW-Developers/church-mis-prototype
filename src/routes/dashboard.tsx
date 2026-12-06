@@ -53,7 +53,7 @@ function DashboardPage() {
     },
     {
       label: "Latest attendance",
-      value: latestAttendance?.fields["count"] ?? "—",
+      value: latestAttendance?.fields["count"] ?? "-",
       hint: latestAttendance ? prettyDate(latestAttendance.fields["date"]) : "No services recorded yet",
       icon: Activity,
       href: "/attendance",
@@ -97,7 +97,7 @@ function DashboardPage() {
           <div className="min-w-0">
             <p className="text-sm font-medium text-primary-foreground/85">{settings.churchName}</p>
             <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">
-              Welcome{firstName ? `, ${firstName}` : ""} — it's good to have you here.
+              Welcome{firstName ? `, ${firstName}` : ""} - it's good to have you here.
             </h1>
             <p className="mt-3 max-w-xl text-sm text-primary-foreground/90 sm:text-base">
               Here's a gentle overview of your church family, gatherings and giving.

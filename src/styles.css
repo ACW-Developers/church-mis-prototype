@@ -73,6 +73,7 @@
   --color-primary-glow: var(--primary-glow);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
+  --color-worship-foreground: var(--worship-foreground);
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", ui-serif, Georgia, serif;
 }
@@ -117,6 +118,8 @@
   --gradient-warm: linear-gradient(135deg, var(--primary), var(--primary-glow));
   --gradient-glow: radial-gradient(60rem 30rem at 100% 0%, color-mix(in oklab, var(--primary-glow) 22%, transparent), transparent 70%);
   --shadow-soft: 0 12px 32px -16px color-mix(in oklab, var(--primary) 35%, transparent);
+  --worship-foreground: oklch(0.99 0.005 85);
+  --gradient-worship-scrim: linear-gradient(to top, oklch(0.18 0.015 50 / 88%), oklch(0.18 0.015 50 / 12%) 55%, transparent);
 }
 
 .dark {
@@ -184,4 +187,8 @@
 
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);
+}
+
+@utility bg-worship-scrim {
+  background-image: var(--gradient-worship-scrim);
 }
