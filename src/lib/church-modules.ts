@@ -35,9 +35,21 @@ export type ChurchModule = {
   columns: readonly { key: string; label: string }[];
 };
 
+export type AppPath =
+  | "/dashboard"
+  | "/members"
+  | "/attendance"
+  | "/ministries"
+  | "/events"
+  | "/branches"
+  | "/finance"
+  | "/reports"
+  | "/communication"
+  | "/settings";
+
 export const navigationSections: readonly {
   title: string;
-  items: readonly { title: string; href: string; icon: LucideIcon }[];
+  items: readonly { title: string; href: AppPath; icon: LucideIcon }[];
 }[] = [
   {
     title: "Workspace",

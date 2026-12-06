@@ -5,6 +5,7 @@ import {
   createEmptyChurchStore,
   deleteRecord,
   filterRecords,
+  summarizeFinance,
   updateRecord,
 } from "@/lib/church-data";
 
@@ -28,5 +29,23 @@ describe("church records", () => {
     expect(filterRecords(edited.members, "jordan", "status", "Visitor")).toHaveLength(1);
     expect(filterRecords(edited.members, "jordan", "status", "Active")).toHaveLength(0);
     expect(deleteRecord(edited, "members", "member-1").members).toHaveLength(0);
+  });
+
+  it("counts tithes, offerings and donations as income and subtracts expenditure", () => {
+    const entry = (id: string, category: string, amount: string) => ({
+      id,
+      createdAt: "2026-12-06T00:00:00.000Z",
+      fields: { category, amount },
+    });
+    const summary = summarizeFinance([
+      entry("1", "Tithe", "100"),
+      entry("2", "Offering", "50"),
+      entry("3", "Donation", "25"),
+      entry("4", "Expenditure", "40"),
+    ]);
+
+    expect(summary.income).toBe(175);
+    expect(summary.expenses).toBe(40);
+    expect(summary.balance).toBe(135);
   });
 });

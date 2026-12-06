@@ -31,3 +31,7 @@ use the editor.
 
 ## Church app architecture
 - Use top-level TanStack file routes for each church admin surface, with shared UI in `src/components` and front-end-only record state in `src/lib` until durable storage is added; this keeps navigation native and makes the deferred persistence boundary explicit.
+- `src/routes/__root.tsx` wraps every non-auth path in `AppShell` (sidebar + header) and renders auth paths bare; this keeps the sidebar state across navigation without a pathless layout route.
+- Record modules are config-driven: add fields/columns in `src/lib/church-modules.ts` and render with `ModulePage`; a route file only wires URL search (`validateModuleSearch`) and an optional summary, so module screens stay consistent.
+- Church name, admin name and currency come from `useChurchSettings` (`src/lib/church-settings.tsx`), never hard-coded in screens; settings must stay editable by the church.
+- Sign-in, sign-up and reset are front-end only until the backend phase; keep the visible "Preview mode" note on auth screens until real accounts exist, so the UI never implies working accounts.
