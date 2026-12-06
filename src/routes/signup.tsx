@@ -18,7 +18,13 @@ export const Route = createFileRoute("/signup")({
 function SignUpPage() {
   const navigate = useNavigate();
   const { updateSettings } = useChurchSettings();
-  const [values, setValues] = useState({ name: "", church: "", email: "", password: "", confirm: "" });
+  const [values, setValues] = useState({
+    name: "",
+    church: "",
+    email: "",
+    password: "",
+    confirm: "",
+  });
   const [error, setError] = useState("");
 
   const set = (key: keyof typeof values) => (event: { target: { value: string } }) =>
@@ -59,25 +65,54 @@ function SignUpPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="signup-name">Full name</Label>
-            <Input id="signup-name" autoComplete="name" value={values.name} onChange={set("name")} className="h-11 rounded-xl" />
+            <Input
+              id="signup-name"
+              autoComplete="name"
+              value={values.name}
+              onChange={set("name")}
+              className="h-11 rounded-xl"
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="signup-church">Church name</Label>
-            <Input id="signup-church" autoComplete="organization" value={values.church} onChange={set("church")} className="h-11 rounded-xl" />
+            <Input
+              id="signup-church"
+              autoComplete="organization"
+              value={values.church}
+              onChange={set("church")}
+              className="h-11 rounded-xl"
+            />
           </div>
         </div>
         <div className="space-y-2">
           <Label htmlFor="signup-email">Email address</Label>
-          <Input id="signup-email" type="email" autoComplete="email" value={values.email} onChange={set("email")} className="h-11 rounded-xl" />
+          <Input
+            id="signup-email"
+            type="email"
+            autoComplete="email"
+            value={values.email}
+            onChange={set("email")}
+            className="h-11 rounded-xl"
+          />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="signup-password">Password</Label>
-            <PasswordInput id="signup-password" autoComplete="new-password" value={values.password} onChange={set("password")} />
+            <PasswordInput
+              id="signup-password"
+              autoComplete="new-password"
+              value={values.password}
+              onChange={set("password")}
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="signup-confirm">Confirm password</Label>
-            <PasswordInput id="signup-confirm" autoComplete="new-password" value={values.confirm} onChange={set("confirm")} />
+            <PasswordInput
+              id="signup-confirm"
+              autoComplete="new-password"
+              value={values.confirm}
+              onChange={set("confirm")}
+            />
           </div>
         </div>
         {error ? (

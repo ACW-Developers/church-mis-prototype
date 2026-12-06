@@ -36,9 +36,6 @@ export function AuthLayout({
             <div className="mt-6">{children}</div>
           </div>
           <div className="mt-6 text-center text-sm text-muted-foreground">{footer}</div>
-          <p className="mt-6 rounded-2xl bg-secondary px-4 py-3 text-center text-xs text-secondary-foreground">
-            Preview mode: accounts aren't connected yet, so any details will open the dashboard.
-          </p>
         </div>
       </main>
     </div>

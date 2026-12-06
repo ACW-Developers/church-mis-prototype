@@ -9,7 +9,17 @@ export type ChurchSettings = {
   currency: string;
 };
 
-export const currencyOptions = ["USD", "EUR", "GBP", "KES", "UGX", "TZS", "NGN", "GHS", "ZAR"] as const;
+export const currencyOptions = [
+  "USD",
+  "EUR",
+  "GBP",
+  "KES",
+  "UGX",
+  "TZS",
+  "NGN",
+  "GHS",
+  "ZAR",
+] as const;
 
 const defaultSettings: ChurchSettings = {
   churchName: "Grace Harbor Church",

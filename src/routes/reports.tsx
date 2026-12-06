@@ -10,7 +10,10 @@ import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/reports")({
   head: () =>
-    pageHead("Reports & analytics", "See membership, attendance, giving and event summaries at a glance."),
+    pageHead(
+      "Reports & analytics",
+      "See membership, attendance, giving and event summaries at a glance.",
+    ),
   component: ReportsPage,
 });
 
@@ -77,7 +80,10 @@ function ReportsPage() {
         description="Summaries update as soon as you add or change a record."
       />
 
-      <section aria-label="Record totals" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+      <section
+        aria-label="Record totals"
+        className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7"
+      >
         {recordModules.map((key) => {
           const config = churchModules[key];
           return (

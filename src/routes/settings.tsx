@@ -39,7 +39,11 @@ function SettingsPage() {
     toast.success("Settings saved");
   }
 
-  const text = (key: "churchName" | "adminName" | "email" | "phone", label: string, type = "text") => (
+  const text = (
+    key: "churchName" | "adminName" | "email" | "phone",
+    label: string,
+    type = "text",
+  ) => (
     <div className="space-y-2">
       <Label htmlFor={`settings-${key}`}>{label}</Label>
       <Input
@@ -81,7 +85,9 @@ function SettingsPage() {
               id="settings-address"
               value={draft.address}
               className="rounded-xl"
-              onChange={(event) => setDraft((current) => ({ ...current, address: event.target.value }))}
+              onChange={(event) =>
+                setDraft((current) => ({ ...current, address: event.target.value }))
+              }
             />
           </div>
           <div className="space-y-2">

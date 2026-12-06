@@ -40,10 +40,18 @@ function DashboardPage() {
   )[0];
   const today = format(new Date(), "yyyy-MM-dd");
   const upcoming = store.events
-    .filter((event) => (event.fields["date"] ?? "") >= today && event.fields["status"] !== "Cancelled")
+    .filter(
+      (event) => (event.fields["date"] ?? "") >= today && event.fields["status"] !== "Cancelled",
+    )
     .sort((a, b) => (a.fields["date"] ?? "").localeCompare(b.fields["date"] ?? ""));
 
-  const stats: { label: string; value: string; hint: string; icon: typeof UsersRound; href: AppPath }[] = [
+  const stats: {
+    label: string;
+    value: string;
+    hint: string;
+    icon: typeof UsersRound;
+    href: AppPath;
+  }[] = [
     {
       label: "Members & visitors",
       value: String(store.members.length),
@@ -54,7 +62,9 @@ function DashboardPage() {
     {
       label: "Latest attendance",
       value: latestAttendance?.fields["count"] ?? "-",
-      hint: latestAttendance ? prettyDate(latestAttendance.fields["date"]) : "No services recorded yet",
+      hint: latestAttendance
+        ? prettyDate(latestAttendance.fields["date"])
+        : "No services recorded yet",
       icon: Activity,
       href: "/attendance",
     },
@@ -75,11 +85,19 @@ function DashboardPage() {
   ];
 
   const steps: { label: string; done: boolean; href: AppPath }[] = [
-    { label: "Add your first branch or campus", done: store.branches.length > 0, href: "/branches" },
+    {
+      label: "Add your first branch or campus",
+      done: store.branches.length > 0,
+      href: "/branches",
+    },
     { label: "Welcome your first member", done: store.members.length > 0, href: "/members" },
     { label: "Set up a ministry team", done: store.ministries.length > 0, href: "/ministries" },
     { label: "Schedule an upcoming event", done: store.events.length > 0, href: "/events" },
-    { label: "Record a service attendance", done: store.attendance.length > 0, href: "/attendance" },
+    {
+      label: "Record a service attendance",
+      done: store.attendance.length > 0,
+      href: "/attendance",
+    },
     { label: "Record tithes or offerings", done: store.finance.length > 0, href: "/finance" },
   ];
   const doneCount = steps.filter((step) => step.done).length;
@@ -176,7 +194,13 @@ function DashboardPage() {
                   ) : (
                     <Circle className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
                   )}
-                  <span className={step.done ? "min-w-0 text-muted-foreground line-through" : "min-w-0 text-foreground"}>
+                  <span
+                    className={
+                      step.done
+                        ? "min-w-0 text-muted-foreground line-through"
+                        : "min-w-0 text-foreground"
+                    }
+                  >
                     {step.label}
                   </span>
                 </Link>
@@ -231,7 +255,9 @@ function DashboardPage() {
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-foreground">{title}</p>
-                    <p className="text-xs text-muted-foreground">Added to {config.title.toLowerCase()}</p>
+                    <p className="text-xs text-muted-foreground">
+                      Added to {config.title.toLowerCase()}
+                    </p>
                   </div>
                 </li>
               );

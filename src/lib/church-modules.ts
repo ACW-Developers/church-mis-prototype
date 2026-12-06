@@ -91,7 +91,12 @@ export const churchModules: Record<RecordModule, ChurchModule> = {
       { name: "name", label: "Full name", type: "text", required: true },
       { name: "email", label: "Email address", type: "email" },
       { name: "phone", label: "Phone number", type: "tel" },
-      { name: "status", label: "Relationship", type: "select", options: ["Member", "Visitor", "Inactive"] },
+      {
+        name: "status",
+        label: "Relationship",
+        type: "select",
+        options: ["Member", "Visitor", "Inactive"],
+      },
       { name: "ministry", label: "Ministry", type: "text" },
     ],
     columns: [
@@ -111,7 +116,13 @@ export const churchModules: Record<RecordModule, ChurchModule> = {
     icon: Activity,
     fields: [
       { name: "date", label: "Service date", type: "date", required: true },
-      { name: "service", label: "Service", type: "select", required: true, options: ["Sunday service", "Midweek gathering", "Special service", "Other"] },
+      {
+        name: "service",
+        label: "Service",
+        type: "select",
+        required: true,
+        options: ["Sunday service", "Midweek gathering", "Special service", "Other"],
+      },
       { name: "count", label: "People present", type: "number", required: true },
       { name: "notes", label: "Notes", type: "textarea" },
     ],
@@ -130,11 +141,22 @@ export const churchModules: Record<RecordModule, ChurchModule> = {
     addLabel: "Add transaction",
     icon: CircleDollarSign,
     fields: [
-      { name: "category", label: "Category", type: "select", required: true, options: ["Tithe", "Offering", "Donation", "Expenditure"] },
+      {
+        name: "category",
+        label: "Category",
+        type: "select",
+        required: true,
+        options: ["Tithe", "Offering", "Donation", "Expenditure"],
+      },
       { name: "fund", label: "Fund or purpose", type: "text", required: true },
       { name: "amount", label: "Amount", type: "number", required: true },
       { name: "date", label: "Date", type: "date", required: true },
-      { name: "method", label: "Method", type: "select", options: ["Cash", "Bank transfer", "Card", "Other"] },
+      {
+        name: "method",
+        label: "Method",
+        type: "select",
+        options: ["Cash", "Bank transfer", "Card", "Other"],
+      },
       { name: "note", label: "Note", type: "text" },
     ],
     columns: [
@@ -156,7 +178,12 @@ export const churchModules: Record<RecordModule, ChurchModule> = {
       { name: "name", label: "Ministry name", type: "text", required: true },
       { name: "leader", label: "Leader", type: "text" },
       { name: "department", label: "Department", type: "text" },
-      { name: "status", label: "Status", type: "select", options: ["Active", "Planning", "Paused"] },
+      {
+        name: "status",
+        label: "Status",
+        type: "select",
+        options: ["Active", "Planning", "Paused"],
+      },
     ],
     columns: [
       { key: "name", label: "Ministry" },
@@ -174,10 +201,20 @@ export const churchModules: Record<RecordModule, ChurchModule> = {
     icon: CalendarDays,
     fields: [
       { name: "name", label: "Event name", type: "text", required: true },
-      { name: "type", label: "Type", type: "select", options: ["Worship", "Community", "Youth", "Meeting", "Other"] },
+      {
+        name: "type",
+        label: "Type",
+        type: "select",
+        options: ["Worship", "Community", "Youth", "Meeting", "Other"],
+      },
       { name: "date", label: "Date", type: "date", required: true },
       { name: "location", label: "Location", type: "text" },
-      { name: "status", label: "Status", type: "select", options: ["Planned", "Confirmed", "Completed", "Cancelled"] },
+      {
+        name: "status",
+        label: "Status",
+        type: "select",
+        options: ["Planned", "Confirmed", "Completed", "Cancelled"],
+      },
     ],
     columns: [
       { key: "name", label: "Event" },
@@ -198,7 +235,12 @@ export const churchModules: Record<RecordModule, ChurchModule> = {
       { name: "name", label: "Branch name", type: "text", required: true },
       { name: "pastor", label: "Pastor or lead", type: "text" },
       { name: "location", label: "Location", type: "text" },
-      { name: "status", label: "Status", type: "select", options: ["Active", "Planning", "Paused"] },
+      {
+        name: "status",
+        label: "Status",
+        type: "select",
+        options: ["Active", "Planning", "Paused"],
+      },
     ],
     columns: [
       { key: "name", label: "Branch" },
@@ -216,7 +258,12 @@ export const churchModules: Record<RecordModule, ChurchModule> = {
     icon: Mail,
     fields: [
       { name: "subject", label: "Subject", type: "text", required: true },
-      { name: "channel", label: "Channel", type: "select", options: ["Email", "SMS", "Announcement"] },
+      {
+        name: "channel",
+        label: "Channel",
+        type: "select",
+        options: ["Email", "SMS", "Announcement"],
+      },
       { name: "audience", label: "Audience", type: "text" },
       { name: "date", label: "Planned date", type: "date" },
       { name: "status", label: "Status", type: "select", options: ["Draft", "Ready to send"] },
@@ -231,4 +278,10 @@ export const churchModules: Record<RecordModule, ChurchModule> = {
   },
 };
 
-export const specialNavigationIcons = { dashboard: LayoutDashboard, reports: BarChart3, settings: Settings2, members: ContactRound, church: Church };
+export const specialNavigationIcons = {
+  dashboard: LayoutDashboard,
+  reports: BarChart3,
+  settings: Settings2,
+  members: ContactRound,
+  church: Church,
+};

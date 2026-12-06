@@ -22,9 +22,24 @@ function FinancePage() {
   const { settings } = useChurchSettings();
   const summary = summarizeFinance(store.finance);
   const cards = [
-    { label: "Total giving", value: summary.income, icon: ArrowUpRight, tone: "bg-success-soft text-success" },
-    { label: "Expenditure", value: summary.expenses, icon: ArrowDownRight, tone: "bg-accent text-accent-foreground" },
-    { label: "Balance", value: summary.balance, icon: Wallet, tone: "bg-warm-gradient text-primary-foreground" },
+    {
+      label: "Total giving",
+      value: summary.income,
+      icon: ArrowUpRight,
+      tone: "bg-success-soft text-success",
+    },
+    {
+      label: "Expenditure",
+      value: summary.expenses,
+      icon: ArrowDownRight,
+      tone: "bg-accent text-accent-foreground",
+    },
+    {
+      label: "Balance",
+      value: summary.balance,
+      icon: Wallet,
+      tone: "bg-warm-gradient text-primary-foreground",
+    },
   ];
 
   return (

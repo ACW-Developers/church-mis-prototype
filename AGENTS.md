@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Church app architecture
+
 - Use top-level TanStack file routes for each church admin surface, with shared UI in `src/components` and front-end-only record state in `src/lib` until durable storage is added; this keeps navigation native and makes the deferred persistence boundary explicit.
 - `src/routes/__root.tsx` wraps every non-auth path in `AppShell` (sidebar + header) and renders auth paths bare; this keeps the sidebar state across navigation without a pathless layout route.
 - Record modules are config-driven: add fields/columns in `src/lib/church-modules.ts` and render with `ModulePage`; a route file only wires URL search (`validateModuleSearch`) and an optional summary, so module screens stay consistent.

@@ -89,7 +89,9 @@ function RecordForm({
   onCancel: () => void;
 }) {
   const [values, setValues] = useState<Record<string, string>>(() =>
-    Object.fromEntries(config.fields.map((field) => [field.name, record?.fields[field.name] ?? ""])),
+    Object.fromEntries(
+      config.fields.map((field) => [field.name, record?.fields[field.name] ?? ""]),
+    ),
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
 

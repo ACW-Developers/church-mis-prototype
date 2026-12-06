@@ -6,7 +6,8 @@ import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/branches")({
   validateSearch: validateModuleSearch,
-  head: () => pageHead("Branches", "Keep every church location and its pastoral contacts connected."),
+  head: () =>
+    pageHead("Branches", "Keep every church location and its pastoral contacts connected."),
   component: BranchesPage,
 });
 

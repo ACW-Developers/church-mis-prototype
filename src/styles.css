@@ -116,10 +116,19 @@
   --sidebar-border: oklch(0.9 0.025 75);
   --sidebar-ring: oklch(0.53 0.14 40);
   --gradient-warm: linear-gradient(135deg, var(--primary), var(--primary-glow));
-  --gradient-glow: radial-gradient(60rem 30rem at 100% 0%, color-mix(in oklab, var(--primary-glow) 22%, transparent), transparent 70%);
+  --gradient-glow: radial-gradient(
+    60rem 30rem at 100% 0%,
+    color-mix(in oklab, var(--primary-glow) 22%, transparent),
+    transparent 70%
+  );
   --shadow-soft: 0 12px 32px -16px color-mix(in oklab, var(--primary) 35%, transparent);
   --worship-foreground: oklch(0.99 0.005 85);
-  --gradient-worship-scrim: linear-gradient(to top, oklch(0.18 0.015 50 / 88%), oklch(0.18 0.015 50 / 12%) 55%, transparent);
+  --gradient-worship-scrim: linear-gradient(
+    to top,
+    oklch(0.18 0.015 50 / 88%),
+    oklch(0.18 0.015 50 / 12%) 55%,
+    transparent
+  );
 }
 
 .dark {

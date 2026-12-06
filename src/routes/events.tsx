@@ -6,7 +6,8 @@ import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/events")({
   validateSearch: validateModuleSearch,
-  head: () => pageHead("Events & scheduling", "Plan gatherings and keep every event detail together."),
+  head: () =>
+    pageHead("Events & scheduling", "Plan gatherings and keep every event detail together."),
   component: EventsPage,
 });
 

@@ -52,11 +52,7 @@ export function updateRecord(
   };
 }
 
-export function deleteRecord(
-  store: ChurchStore,
-  module: RecordModule,
-  id: string,
-): ChurchStore {
+export function deleteRecord(store: ChurchStore, module: RecordModule, id: string): ChurchStore {
   return { ...store, [module]: store[module].filter((record) => record.id !== id) };
 }
 

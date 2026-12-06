@@ -43,7 +43,10 @@ function SignInPage() {
       footer={
         <>
           New here?{" "}
-          <Link to="/signup" className="font-semibold text-primary underline-offset-4 hover:underline">
+          <Link
+            to="/signup"
+            className="font-semibold text-primary underline-offset-4 hover:underline"
+          >
             Create an account
           </Link>
         </>

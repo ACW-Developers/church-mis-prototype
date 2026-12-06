@@ -6,7 +6,8 @@ import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/communication")({
   validateSearch: validateModuleSearch,
-  head: () => pageHead("Communication", "Plan church-wide updates and keep message drafts organized."),
+  head: () =>
+    pageHead("Communication", "Plan church-wide updates and keep message drafts organized."),
   component: CommunicationPage,
 });
 
