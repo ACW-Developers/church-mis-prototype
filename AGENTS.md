@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Church app architecture
+- Use top-level TanStack file routes for each church admin surface, with shared UI in `src/components` and front-end-only record state in `src/lib` until durable storage is added; this keeps navigation native and makes the deferred persistence boundary explicit.
