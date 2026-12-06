@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import worshipAsset from "@/assets/church-worship.jpg.asset.json";
+const worshipImageUrl = "/__l5e/assets-v1/392d5820-650d-4a14-914b-f24e69681de8/church-worship.jpg";
 
 export function AuthLayout({
   title,
@@ -17,7 +17,7 @@ export function AuthLayout({
     <div className="grid min-h-screen bg-background lg:grid-cols-[1.05fr_1fr]">
       <aside className="relative flex min-h-64 items-end overflow-hidden p-6 text-worship-foreground sm:min-h-80 sm:p-10 lg:min-h-screen lg:p-12">
         <img
-          src={worshipAsset.url}
+          src={worshipImageUrl}
           alt="Congregation with hands raised during worship"
           className="absolute inset-0 h-full w-full object-cover"
           fetchPriority="high"

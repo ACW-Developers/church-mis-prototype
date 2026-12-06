@@ -22,7 +22,7 @@ export const currencyOptions = [
 ] as const;
 
 const defaultSettings: ChurchSettings = {
-  churchName: "Grace Harbor Church",
+  churchName: "church mis",
   adminName: "",
   email: "",
   phone: "",
@@ -66,5 +66,5 @@ export function initialsOf(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   const first = parts[0]?.charAt(0) ?? "";
   const second = parts[1]?.charAt(0) ?? "";
-  return (first + second).toUpperCase() || "GH";
+  return (first + second).toUpperCase() || "CM";
 }

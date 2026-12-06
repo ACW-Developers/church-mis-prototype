@@ -38,4 +38,4 @@ use the editor.
 - Record modules are config-driven: add fields/columns in `src/lib/church-modules.ts` and render with `ModulePage`; a route file only wires URL search (`validateModuleSearch`) and an optional summary, so module screens stay consistent.
 - Church name, admin name and currency come from `useChurchSettings` (`src/lib/church-settings.tsx`), never hard-coded in screens; settings must stay editable by the church.
 - Sign-in, sign-up and reset are front-end only until the backend phase; keep the visible "Preview mode" note on auth screens until real accounts exist, so the UI never implies working accounts.
-- Auth pages share one photo-backed layout and imported CDN asset pointer; this keeps imagery consistent without bundling binary media.
+- Auth pages share one photo-backed layout with a manually specified image URL, not a JSON import; keep the CDN pointer only as asset-management metadata so the existing stored photo stays available.
